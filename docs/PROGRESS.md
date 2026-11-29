@@ -1,5 +1,11 @@
 # Radio development progress
 
+## RR-108 hosted CI startup diagnostic — 2026-11-29
+
+- PR #17 predecessor `ceeb328ef76b78023083484877433aae9285e271`: hosted Rust radio core run [45859223100](https://github.com/pskeffington/rust_radio/actions/runs/45859223100) ended `startup_failure` with zero jobs. No Rust tests executed in that run.
+- Candidate workflow replaces four third-party Rust setup actions with direct `rustup` installation while retaining the existing components, AArch64 target, feature tests, lint and native dependencies. This is a diagnostic change, not proof of the startup cause. No changes to receiver or playback code, scheduled network sweep, or permissions.
+- Acceptance: fresh exact-revision hosted jobs, all existing checks, and independent review remain pending. Local/runtime/hardware tests NOT RUN in this connector pass; independent Codex role execution BLOCKED-AGENT. The branch has merge conflicts; RR-110/111 and all release gates remain open.
+
 ## RR-111 external-provider design — 2026-11-26
 
 - Added [external provider contract](EXTERNAL_PROVIDER_CONTRACT.md) and proposed narrow standalone link exception; exact design baseline `3d55494d6b7287719d07334c747a6e2f2a4d1e49` in PR #17. Official provider documentation reviewed. Browser owns all authentication/playback; no native API or Linux compatibility verified. No runtime changes or tests. RR-111 IN REVIEW; RR-113/114 BLOCKED pending permitted, isolated media control.
