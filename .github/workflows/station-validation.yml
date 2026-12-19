@@ -1,7 +1,7 @@
 name: Curated station validation
 on:
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '17 12 * * *'
   workflow_dispatch:
 jobs:
   validate-catalog:
